@@ -78,15 +78,15 @@ class ObstacleAvoidingFollower(Node):
         left_sector = np.nanmean(self.laser_data[num//2 + 60 : num//2 + 100])
         right_sector = np.nanmean(self.laser_data[num//2 - 100 : num//2 - 60])
 
-        # 1️⃣ Emergency stop
+        # Emergency stop
         if front_sector < self.stop_distance:
             cmd.twist.linear.x = 0.0
             cmd.twist.angular.z = self.max_ang_speed * 0.8
             self.cmd_pub.publish(cmd)
-            self.get_logger().warn("⚠️ EMERGENCY STOP: too close to obstacle!")
+            self.get_logger().warn("EMERGENCY STOP: too close to obstacle!")
             return
 
-        # 2️⃣ State logic
+        # State logic
         if self.state == "go_to_goal":
             if front_sector < self.safe_distance:
                 self.following_side = "left" if left_sector > right_sector else "right"
@@ -116,7 +116,7 @@ class ObstacleAvoidingFollower(Node):
         angle_err = self.normalize_angle(goal_angle - yaw)
 
         if dist < self.goal_tolerance:
-            self.get_logger().info("🎯 Goal reached!")
+            self.get_logger().info("Goal reached!")
             cmd.twist.linear.x = 0.0
             cmd.twist.angular.z = 0.0
             self.change_state("stopped")
